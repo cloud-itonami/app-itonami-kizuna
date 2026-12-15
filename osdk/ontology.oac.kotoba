@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kizuna
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kizunatieobservatory.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kizuna")
+  (:iri-base "https://itonami.cloud/ns/kizuna-tie-observatory#")
+
+  (class :kizuna-tie-observatory/ActorNode
+    (:extends [:kotoba/Resource])
+    (:implements [:kizuna-tie-observatory/DomainGovernedArtifact])
+    (:primary-key :kizuna-tie-observatory/entityId)
+    (:required [:kizuna-tie-observatory/entityId :kizuna-tie-observatory/didIdentifier :kizuna-tie-observatory/meshZone :kizuna-tie-observatory/registrationTimestamp :kizuna-tie-observatory/isActive])
+    (:invariant "A TieProposal must never transition to a confirmed-follow state without explicit CACAO gate delegation through ossekai/member authority")
+    (:meaning "Domain invariant enforcing that no tie proposal is auto-accepted as a follow"))
+
+  (class :kizuna-tie-observatory/TieProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:kizuna-tie-observatory/DomainGovernedArtifact])
+    (:primary-key :kizuna-tie-observatory/entityId)
+    (:required [:kizuna-tie-observatory/entityId :kizuna-tie-observatory/proposingActorId :kizuna-tie-observatory/targetActorId :kizuna-tie-observatory/proposalTimestamp :kizuna-tie-observatory/reciprocityScore :kizuna-tie-observatory/isReciprocal])
+    (:invariant "An ActorNode's didIdentifier must resolve to a DID document and must never contain PII or human-person references")
+    (:meaning "Boundary concept ensuring actors are mesh identities, not human persons"))
+
+  (class :kizuna-tie-observatory/InteractionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kizuna-tie-observatory/DomainGovernedArtifact])
+    (:primary-key :kizuna-tie-observatory/entityId)
+    (:required [:kizuna-tie-observatory/entityId :kizuna-tie-observatory/sourceActorId :kizuna-tie-observatory/destinationActorId :kizuna-tie-observatory/interactionType :kizuna-tie-observatory/occurredAt :kizuna-tie-observatory/signalStrength])
+    (:invariant "No ActionType targeting ActorNode or TieProposal may invoke actuation methods; all state changes are delegated through external CACAO gates")
+    (:meaning "Governance invariant ensuring kizuna remains observational"))
+
+  (class :kizuna-tie-observatory/SocialPost
+    (:extends [:kotoba/Resource])
+    (:implements [:kizuna-tie-observatory/DomainGovernedArtifact])
+    (:primary-key :kizuna-tie-observatory/entityId)
+    (:required [:kizuna-tie-observatory/entityId :kizuna-tie-observatory/authorActorId :kizuna-tie-observatory/contentDigest :kizuna-tie-observatory/publishedAt :kizuna-tie-observatory/stateMachinePhase :kizuna-tie-observatory/isPublished])
+    (:invariant "A MeshCell's placementTier must match the zone constraint declared in kotoba.app.edn placement configuration")
+    (:meaning "Infrastructure invariant for cell deployment constraints"))
+
+  (class :kizuna-tie-observatory/MeshCell
+    (:extends [:kotoba/Resource])
+    (:implements [:kizuna-tie-observatory/DomainGovernedArtifact])
+    (:primary-key :kizuna-tie-observatory/entityId)
+    (:required [:kizuna-tie-observatory/entityId :kizuna-tie-observatory/cellName :kizuna-tie-observatory/scaleFactor :kizuna-tie-observatory/placementTier :kizuna-tie-observatory/isOperational :kizuna-tie-observatory/lastHeartbeat])
+    (:invariant "A RepositoryContract's contractVersion must be monotonically non-decreasing across validation cycles")
+    (:meaning "Dependency invariant ensuring SHA-pinned contracts are not downgraded"))
+
+  (class :kizuna-tie-observatory/RepositoryContract
+    (:extends [:kotoba/Resource])
+    (:implements [:kizuna-tie-observatory/DomainGovernedArtifact])
+    (:primary-key :kizuna-tie-observatory/entityId)
+    (:required [:kizuna-tie-observatory/entityId :kizuna-tie-observatory/contractVersion :kizuna-tie-observatory/isicRev5Code :kizuna-tie-observatory/domainSlug :kizuna-tie-observatory/lastValidatedAt :kizuna-tie-observatory/isValidated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A versioned contract artifact governing the layout, schema, and identity of the kizuna repository within the Tamaki organism."))
+
+  (relation :kizuna-tie-observatory/proposedTie
+    (:from :kizuna-tie-observatory/ActorNode)
+    (:to :kizuna-tie-observatory/TieProposal)
+    (:foreign-key :kizuna-tie-observatory/entityId))
+
+  (relation :kizuna-tie-observatory/targetedTie
+    (:from :kizuna-tie-observatory/TieProposal)
+    (:to :kizuna-tie-observatory/ActorNode)
+    (:foreign-key :kizuna-tie-observatory/entityId))
+
+  (relation :kizuna-tie-observatory/observedInteraction
+    (:from :kizuna-tie-observatory/ActorNode)
+    (:to :kizuna-tie-observatory/InteractionRecord)
+    (:foreign-key :kizuna-tie-observatory/entityId))
+
+  (relation :kizuna-tie-observatory/authoredPost
+    (:from :kizuna-tie-observatory/ActorNode)
+    (:to :kizuna-tie-observatory/SocialPost)
+    (:foreign-key :kizuna-tie-observatory/entityId))
+
+  (relation :kizuna-tie-observatory/hostedCell
+    (:from :kizuna-tie-observatory/MeshCell)
+    (:to :kizuna-tie-observatory/TieProposal)
+    (:foreign-key :kizuna-tie-observatory/entityId))
+
+  (action :kizuna-tie-observatory/submit-tie-proposal
+    (:target :kizuna-tie-observatory/TieProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new reciprocal-tie proposal between two actor nodes without actuating any follow or membership change."))
+
+  (action :kizuna-tie-observatory/evaluate-reciprocity
+    (:target :kizuna-tie-observatory/TieProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recomputes the reciprocity score for a tie proposal based on observed interaction records between the proposing and target actors."))
+
+  (action :kizuna-tie-observatory/publish-social-post
+    (:target :kizuna-tie-observatory/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a social post through its state machine to the published phase, making it visible within the mesh."))
+
+  (action :kizuna-tie-observatory/register-actor-node
+    (:target :kizuna-tie-observatory/ActorNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new actor identity within the kizuna observatory with its DID and mesh zone placement."))
+
+  (action :kizuna-tie-observatory/validate-repository-contract
+    (:target :kizuna-tie-observatory/RepositoryContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the repository contract test suite and updates the validation status and timestamp for the contract."))
+
+)
