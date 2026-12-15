@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kizuna-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKizuna",
+  "ontologySha256": "47cdeb3ff7cffc5d3d07fd88cb4d1bbfa109550d96c199df36c12be7d0623f45",
+  "ontologyMetadataSha256": "5e9b2dc4cc421281ad26078b22e79169023a778757e7f6c367c727868248354c",
+  "sdkTreeSha256": "5d8a2dd9bdca666a35cd25cf2c28d31dd1c8b0fe80101ae731c73ea3780a2c40",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "094467a5900e1dd776633974a66f31fd6d1ac267a2a9a4b5c4064cf0412ce1ba"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "985ec294982529d3ca1b185ef78df9eb46cde26795b8fb7143673226d1ad3d6c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3a5e6c4afe916578cb364161adcebe0bedf934d7fc72f9024460636c91e84e36"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateReciprocity.ts",
+      "sha256": "a1e3cfcf488a5e83f5fc6918bedc890c4fa88399a5d847be7bb910d0ac398c41"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSocialPost.ts",
+      "sha256": "441aef736c5efaba11d71fcd22ed418685106294115afb4a8b643765cc271522"
+    },
+    {
+      "path": "sdk/ontology/actions/registerActorNode.ts",
+      "sha256": "79808d74910c033a51889c9d33a397f1c2e233b24187e14a27cc6742fc8a3252"
+    },
+    {
+      "path": "sdk/ontology/actions/submitTieProposal.ts",
+      "sha256": "97103a2c5bc1283d8f42314b0789efde17e60a292570f3b415e114c52b9e3f61"
+    },
+    {
+      "path": "sdk/ontology/actions/validateRepositoryContract.ts",
+      "sha256": "9651b6b12503c34f1be042ca538adef4c11231a03d6b1a8812d74c679a23df5a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1e3b7a52d6737a54569505a8c7b9e1456f6b0995cc6dc24958e24f341209c941"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e62481dec46944061982897936485937c981c345c064b98d5a23a53e11967ca7"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorNode.ts",
+      "sha256": "7153dccf5744ca08e3074cd97c8c8a8f358bd2639f540d5aa09e175bea0e8d46"
+    },
+    {
+      "path": "sdk/ontology/objects/InteractionRecord.ts",
+      "sha256": "f4b4457f3be5cd51bfeda8bba4a15cd0d7fc76d136cfbab0d5d0afaf184f2bfa"
+    },
+    {
+      "path": "sdk/ontology/objects/MeshCell.ts",
+      "sha256": "f2a641fc0d30f076531061b18f2f07500a2d1790474166f4be5f67a6d81c33f3"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryContract.ts",
+      "sha256": "f67790ba4b310978b468e5ad5af4d534902789a6ab4fb4462727d4a3319a028c"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPost.ts",
+      "sha256": "ea1732ace498996107269a7ee825ac0be9eb5ca8c57a2f4e18fdca50cbf98542"
+    },
+    {
+      "path": "sdk/ontology/objects/TieProposal.ts",
+      "sha256": "52e0c184970739b7727eaa90e72ff6b0045bb60d01d2c100c7064c9dcb1c6c29"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
