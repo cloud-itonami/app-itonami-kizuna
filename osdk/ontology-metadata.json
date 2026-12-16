@@ -2,7 +2,7 @@
   "actionTypes": {
     "evaluate-reciprocity": {
       "apiName": "evaluate-reciprocity",
-      "description": "Recomputes the reciprocity score for a tie proposal based on observed interaction records between the proposing and target actors.",
+      "description": "Computes and updates the reciprocity score for a tie proposal based on interaction history.",
       "displayName": "Evaluate Reciprocity",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,12 +109,21 @@
             }
           }
         },
-        "isReciprocal": {
+        "isAccepted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReciprocal",
+          "displayName": "IsAccepted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -133,6 +151,15 @@
           },
           "description": "",
           "displayName": "ReciprocityScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "publish-social-post": {
       "apiName": "publish-social-post",
-      "description": "Transitions a social post through its state machine to the published phase, making it visible within the mesh.",
+      "description": "Publishes a social post authored by an actor node within the mesh.",
       "displayName": "Publish Social Post",
       "operations": [
         {
@@ -187,13 +214,13 @@
           "required": true,
           "typeClasses": []
         },
-        "contentDigest": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentDigest",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -212,6 +239,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "engagementCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EngagementCount",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -294,21 +330,39 @@
           "required": false,
           "typeClasses": []
         },
-        "publishedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PublishedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "stateMachinePhase": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StateMachinePhase",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "postContent": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostContent",
+          "required": true,
+          "typeClasses": []
+        },
+        "publishTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +390,7 @@
     },
     "register-actor-node": {
       "apiName": "register-actor-node",
-      "description": "Registers a new actor identity within the kizuna observatory with its DID and mesh zone placement.",
+      "description": "Registers a new actor node in the Etzhayyim mesh with initial trust tier and activation status.",
       "displayName": "Register Actor Node",
       "operations": [
         {
@@ -345,21 +399,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "didIdentifier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DidIdentifier",
           "required": true,
           "typeClasses": []
         },
@@ -449,16 +503,25 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "meshZone": {
+        "meshAlias": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MeshZone",
+          "displayName": "MeshAlias",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "registrationTimestamp": {
@@ -468,6 +531,24 @@
           "description": "",
           "displayName": "RegistrationTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "trustTier": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TrustTier",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +575,7 @@
     },
     "submit-tie-proposal": {
       "apiName": "submit-tie-proposal",
-      "description": "Records a new reciprocal-tie proposal between two actor nodes without actuating any follow or membership change.",
+      "description": "Submits a reciprocal tie proposal between two actor nodes for evaluation by the mesh governance layer.",
       "displayName": "Submit Tie Proposal",
       "operations": [
         {
@@ -503,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,12 +682,21 @@
             }
           }
         },
-        "isReciprocal": {
+        "isAccepted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReciprocal",
+          "displayName": "IsAccepted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -625,6 +724,15 @@
           },
           "description": "",
           "displayName": "ReciprocityScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -661,7 +769,7 @@
     },
     "validate-repository-contract": {
       "apiName": "validate-repository-contract",
-      "description": "Runs the repository contract test suite and updates the validation status and timestamp for the contract.",
+      "description": "Validates the canonical EDN repository contract against the repository layout specification.",
       "displayName": "Validate Repository Contract",
       "operations": [
         {
@@ -670,13 +778,31 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contractDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContractDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "contractVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ContractVersion",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -685,15 +811,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "domainSlug": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DomainSlug",
           "required": true,
           "typeClasses": []
         },
@@ -783,24 +900,24 @@
           },
           "description": "",
           "displayName": "IsValidated",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "isicRev5Code": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IsicRev5Code",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "lastValidatedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastValidatedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -821,6 +938,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "validationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ValidationTimestamp",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.validate-repository-contract",
@@ -829,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kizuna under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActorNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -956,28 +1074,46 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "targetActor",
-          "cardinality": "ONE",
-          "displayName": "targetActor",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TieProposal.targeted-tie.ActorNode",
+          "apiName": "targetedTies",
+          "cardinality": "MANY",
+          "displayName": "targetedTies",
+          "linkTypeRid": "ri.ActorNode.targeted-tie.TieProposal",
           "objectTypeApiName": "TieProposal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "interactionRecords",
+          "apiName": "sourceInteractions",
           "cardinality": "MANY",
-          "displayName": "interactionRecords",
-          "linkTypeRid": "ri.ActorNode.observed-interaction.InteractionRecord",
+          "displayName": "sourceInteractions",
+          "linkTypeRid": "ri.ActorNode.source-interaction.InteractionRecord",
           "objectTypeApiName": "InteractionRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "authoredPosts",
-          "cardinality": "MANY",
-          "displayName": "authoredPosts",
-          "linkTypeRid": "ri.ActorNode.authored-post.SocialPost",
-          "objectTypeApiName": "SocialPost",
+          "apiName": "governingContract",
+          "cardinality": "ONE",
+          "displayName": "governingContract",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RepositoryContract.governed-contract.ActorNode",
+          "objectTypeApiName": "RepositoryContract",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kizuna-tie-observatory-to-repository-anchor.ActorNode",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kizuna-tie-observatory-to-canonical-parent.ActorNode",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -985,7 +1121,7 @@
         "aliases": [],
         "apiName": "ActorNode",
         "datasources": [],
-        "description": "A canonical actor identity within the Etzhayyim mesh that participates in reciprocal-tie proposals. Actors are identified by DID and do not represent human persons.",
+        "description": "A registered actor within the Etzhayyim mesh capable of proposing reciprocal ties; does not represent a human person and holds no follow or server authority.",
         "displayName": "Actor Node",
         "icon": {
           "color": "#2D72D2",
@@ -995,24 +1131,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ActorNode.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorNode.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "didIdentifier": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DidIdentifier",
-            "rid": "ri.ActorNode.didIdentifier",
+            "displayName": "CreatedAt",
+            "rid": "ri.ActorNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1079,12 +1215,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meshZone": {
+          "meshAlias": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MeshZone",
-            "rid": "ri.ActorNode.meshZone",
+            "displayName": "MeshAlias",
+            "rid": "ri.ActorNode.meshAlias",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1097,6 +1245,30 @@
             },
             "displayName": "RegistrationTimestamp",
             "rid": "ri.ActorNode.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trustTier": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TrustTier",
+            "rid": "ri.ActorNode.trustTier",
             "status": {
               "type": "active"
             },
@@ -1137,7 +1309,7 @@
     "InteractionRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1150,7 +1322,7 @@
           "cardinality": "ONE",
           "displayName": "sourceActor",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorNode.observed-interaction.InteractionRecord",
+          "linkTypeRid": "ri.ActorNode.source-interaction.InteractionRecord",
           "objectTypeApiName": "ActorNode",
           "status": "ACTIVE"
         }
@@ -1159,7 +1331,7 @@
         "aliases": [],
         "apiName": "InteractionRecord",
         "datasources": [],
-        "description": "An observed interaction event between actors within the mesh, used to compute tie strength and reciprocity signals.",
+        "description": "A recorded interaction between actor nodes used to evaluate reciprocity and inform tie proposals.",
         "displayName": "Interaction Record",
         "icon": {
           "color": "#2D72D2",
@@ -1169,6 +1341,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InteractionRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1181,24 +1365,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "destinationActorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DestinationActorId",
-            "rid": "ri.InteractionRecord.destinationActorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.InteractionRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "engagementWeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EngagementWeight",
+            "rid": "ri.InteractionRecord.engagementWeight",
             "status": {
               "type": "active"
             },
@@ -1241,6 +1425,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "interactionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "InteractionTimestamp",
+            "rid": "ri.InteractionRecord.interactionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "interactionType": {
             "dataType": {
               "type": "string"
@@ -1253,24 +1449,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "occurredAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "OccurredAt",
-            "rid": "ri.InteractionRecord.occurredAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InteractionRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalStrength": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SignalStrength",
-            "rid": "ri.InteractionRecord.signalStrength",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InteractionRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1283,6 +1479,18 @@
             },
             "displayName": "SourceActorId",
             "rid": "ri.InteractionRecord.sourceActorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetActorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetActorId",
+            "rid": "ri.InteractionRecord.targetActorId",
             "status": {
               "type": "active"
             },
@@ -1323,7 +1531,7 @@
     "MeshCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1332,11 +1540,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "processedProposals",
+          "apiName": "hostedPosts",
           "cardinality": "MANY",
-          "displayName": "processedProposals",
-          "linkTypeRid": "ri.MeshCell.hosted-cell.TieProposal",
-          "objectTypeApiName": "TieProposal",
+          "displayName": "hostedPosts",
+          "linkTypeRid": "ri.MeshCell.hosted-cell.SocialPost",
+          "objectTypeApiName": "SocialPost",
           "status": "ACTIVE"
         }
       ],
@@ -1344,7 +1552,7 @@
         "aliases": [],
         "apiName": "MeshCell",
         "datasources": [],
-        "description": "A computational cell within the kizuna mesh responsible for processing tie-observatory workloads at a defined scale.",
+        "description": "A computational cell within the Kizuna mesh responsible for processing tie-observatory workloads on the KSE edge tier.",
         "displayName": "Mesh Cell",
         "icon": {
           "color": "#2D72D2",
@@ -1354,12 +1562,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "cellName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellName",
-            "rid": "ri.MeshCell.cellName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeshCell.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityUnits": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CapacityUnits",
+            "rid": "ri.MeshCell.capacityUnits",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellAlias": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CellAlias",
+            "rid": "ri.MeshCell.cellAlias",
             "status": {
               "type": "active"
             },
@@ -1450,24 +1682,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "placementTier": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlacementTier",
-            "rid": "ri.MeshCell.placementTier",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeshCell.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scaleFactor": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ScaleFactor",
-            "rid": "ri.MeshCell.scaleFactor",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeshCell.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1508,19 +1740,28 @@
     "RepositoryContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [],
+      "linkTypes": [
+        {
+          "apiName": "governedActors",
+          "cardinality": "MANY",
+          "displayName": "governedActors",
+          "linkTypeRid": "ri.RepositoryContract.governed-contract.ActorNode",
+          "objectTypeApiName": "ActorNode",
+          "status": "ACTIVE"
+        }
+      ],
       "objectType": {
         "aliases": [],
         "apiName": "RepositoryContract",
         "datasources": [],
-        "description": "A versioned contract artifact governing the layout, schema, and identity of the kizuna repository within the Tamaki organism.",
+        "description": "A canonical EDN-backed contract governing repository layout, actor gates, and dependency pinning for the Kizuna observatory.",
         "displayName": "Repository Contract",
         "icon": {
           "color": "#2D72D2",
@@ -1530,6 +1771,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RepositoryContract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContractDigest",
+            "rid": "ri.RepositoryContract.contractDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "contractVersion": {
             "dataType": {
               "type": "string"
@@ -1548,18 +1813,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.RepositoryContract.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "domainSlug": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DomainSlug",
-            "rid": "ri.RepositoryContract.domainSlug",
             "status": {
               "type": "active"
             },
@@ -1626,24 +1879,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicRev5Code": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicRev5Code",
-            "rid": "ri.RepositoryContract.isicRev5Code",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RepositoryContract.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastValidatedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastValidatedAt",
-            "rid": "ri.RepositoryContract.lastValidatedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RepositoryContract.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1673,6 +1926,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "validationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidationTimestamp",
+            "rid": "ri.RepositoryContract.validationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.RepositoryContract",
@@ -1684,7 +1949,7 @@
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1693,12 +1958,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "authorActor",
+          "apiName": "hostingCell",
           "cardinality": "ONE",
-          "displayName": "authorActor",
+          "displayName": "hostingCell",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorNode.authored-post.SocialPost",
-          "objectTypeApiName": "ActorNode",
+          "linkTypeRid": "ri.MeshCell.hosted-cell.SocialPost",
+          "objectTypeApiName": "MeshCell",
           "status": "ACTIVE"
         }
       ],
@@ -1706,7 +1971,7 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "A content artifact produced by an actor within the mesh, tracked through a state machine for lifecycle management.",
+        "description": "A published social post within the mesh that may trigger or inform tie proposals and interaction records.",
         "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
@@ -1728,12 +1993,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contentDigest": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentDigest",
-            "rid": "ri.SocialPost.contentDigest",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1758,6 +2023,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SocialPost.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "engagementCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EngagementCount",
+            "rid": "ri.SocialPost.engagementCount",
             "status": {
               "type": "active"
             },
@@ -1812,24 +2089,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PublishedAt",
-            "rid": "ri.SocialPost.publishedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stateMachinePhase": {
+          "postContent": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StateMachinePhase",
-            "rid": "ri.SocialPost.stateMachinePhase",
+            "displayName": "PostContent",
+            "rid": "ri.SocialPost.postContent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublishTimestamp",
+            "rid": "ri.SocialPost.publishTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1870,7 +2171,7 @@
     "TieProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1888,20 +2189,12 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "targetedTies",
-          "cardinality": "MANY",
-          "displayName": "targetedTies",
-          "linkTypeRid": "ri.TieProposal.targeted-tie.ActorNode",
-          "objectTypeApiName": "ActorNode",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "hostingCell",
+          "apiName": "targetActor",
           "cardinality": "ONE",
-          "displayName": "hostingCell",
+          "displayName": "targetActor",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MeshCell.hosted-cell.TieProposal",
-          "objectTypeApiName": "MeshCell",
+          "linkTypeRid": "ri.ActorNode.targeted-tie.TieProposal",
+          "objectTypeApiName": "ActorNode",
           "status": "ACTIVE"
         }
       ],
@@ -1909,7 +2202,7 @@
         "aliases": [],
         "apiName": "TieProposal",
         "datasources": [],
-        "description": "A proposed reciprocal connection between two actor nodes. Proposals are observational records only and do not trigger automatic follows.",
+        "description": "A proposal for a reciprocal tie between two actor nodes; does not auto-actuate a follow and remains delegated to CACAO gates.",
         "displayName": "Tie Proposal",
         "icon": {
           "color": "#2D72D2",
@@ -1919,6 +2212,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TieProposal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1979,12 +2284,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReciprocal": {
+          "isAccepted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsReciprocal",
-            "rid": "ri.TieProposal.isReciprocal",
+            "displayName": "IsAccepted",
+            "rid": "ri.TieProposal.isAccepted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TieProposal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2021,6 +2338,18 @@
             },
             "displayName": "ReciprocityScore",
             "rid": "ri.TieProposal.reciprocityScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TieProposal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2069,54 +2398,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kizunaTieObservatoryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kizunaTieObservatoryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kizuna-tie-observatory-to-repository-anchor.ActorNode",
+          "objectTypeApiName": "ActorNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kizunaTieObservatoryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kizunaTieObservatoryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kizuna-tie-observatory-to-canonical-parent.ActorNode",
+          "objectTypeApiName": "ActorNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKizuna",
-    "description": "Ontology for actor-to-actor reciprocal-tie proposals within the Etzhayyim mesh, where kizuna observes and records connection proposals without actuating follows or holding member/server keys.",
+    "description": "Actor-to-actor reciprocal-tie observatory for the Etzhayyim mesh, modelling tie proposals, interactions, and repository governance without actuating follows or holding member/server keys.",
     "displayName": "Kizuna Reciprocal-Tie Observatory",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kizuna-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

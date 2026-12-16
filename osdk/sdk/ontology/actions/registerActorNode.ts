@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerActorNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    didIdentifier: {
-      displayName: 'DidIdentifier';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -50,13 +50,19 @@ export namespace registerActorNode {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    meshZone: {
-      displayName: 'MeshZone';
+    meshAlias: {
+      displayName: 'MeshAlias';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     registrationTimestamp: {
@@ -64,6 +70,18 @@ export namespace registerActorNode {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    trustTier: {
+      displayName: 'TrustTier';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +98,12 @@ export namespace registerActorNode {
   };
 
   /**
-   * Registers a new actor identity within the kizuna observatory with its DID and mesh zone placement.
+   * Registers a new actor node in the Etzhayyim mesh with initial trust tier and activation status.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly didIdentifier: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,11 +113,17 @@ export namespace registerActorNode {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly meshZone: ActionParam.PrimitiveType<'string'>;
+    readonly meshAlias: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly trustTier?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerActorNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new actor identity within the kizuna observatory with its DID and mesh zone placement.
+     * Registers a new actor node in the Etzhayyim mesh with initial trust tier and activation status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerActorNode.Params,
@@ -124,28 +148,31 @@ export namespace registerActorNode {
 }
 
 /**
- * Registers a new actor identity within the kizuna observatory with its DID and mesh zone placement.
+ * Registers a new actor node in the Etzhayyim mesh with initial trust tier and activation status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} didIdentifier
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} meshZone
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} meshAlias
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [trustTier]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerActorNode extends ActionDefinition<registerActorNode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerActorNode';
-    description: 'Registers a new actor identity within the kizuna observatory with its DID and mesh zone placement.';
+    description: 'Registers a new actor node in the Etzhayyim mesh with initial trust tier and activation status.';
     displayName: 'Register Actor Node';
     modifiedEntities: {
       ActorNode: {

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitTieProposal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,17 @@ export namespace submitTieProposal {
       nullable: false;
       type: 'string';
     };
-    isReciprocal: {
-      displayName: 'IsReciprocal';
+    isAccepted: {
+      displayName: 'IsAccepted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     proposalTimestamp: {
       displayName: 'ProposalTimestamp';
@@ -64,6 +76,12 @@ export namespace submitTieProposal {
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     targetActorId: {
       displayName: 'TargetActorId';
@@ -86,9 +104,11 @@ export namespace submitTieProposal {
   };
 
   /**
-   * Records a new reciprocal-tie proposal between two actor nodes without actuating any follow or membership change.
+   * Submits a reciprocal tie proposal between two actor nodes for evaluation by the mesh governance layer.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,13 +119,17 @@ export namespace submitTieProposal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReciprocal?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isAccepted?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly proposalTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly proposingActorId: ActionParam.PrimitiveType<'string'>;
 
     readonly reciprocityScore?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly targetActorId: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace submitTieProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a new reciprocal-tie proposal between two actor nodes without actuating any follow or membership change.
+     * Submits a reciprocal tie proposal between two actor nodes for evaluation by the mesh governance layer.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitTieProposal.Params,
@@ -132,21 +156,24 @@ export namespace submitTieProposal {
 }
 
 /**
- * Records a new reciprocal-tie proposal between two actor nodes without actuating any follow or membership change.
+ * Submits a reciprocal tie proposal between two actor nodes for evaluation by the mesh governance layer.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReciprocal]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAccepted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} proposalTimestamp
  * @param {ActionParam.PrimitiveType<"string">} proposingActorId
  * @param {ActionParam.PrimitiveType<"double">} [reciprocityScore]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} targetActorId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace submitTieProposal {
 export interface submitTieProposal extends ActionDefinition<submitTieProposal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitTieProposal';
-    description: 'Records a new reciprocal-tie proposal between two actor nodes without actuating any follow or membership change.';
+    description: 'Submits a reciprocal tie proposal between two actor nodes for evaluation by the mesh governance layer.';
     displayName: 'Submit Tie Proposal';
     modifiedEntities: {
       TieProposal: {

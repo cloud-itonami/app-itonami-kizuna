@@ -17,16 +17,19 @@ import type {
 
 export namespace InteractionRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'destinationActorId'
     | 'egressPermitted'
+    | 'engagementWeight'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'interactionTimestamp'
     | 'interactionType'
-    | 'occurredAt'
-    | 'signalStrength'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceActorId'
+    | 'targetActorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,21 +41,27 @@ export namespace InteractionRecord {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DestinationActorId'
-     */
-    readonly destinationActorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EngagementWeight'
+     */
+    readonly engagementWeight: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +83,39 @@ export namespace InteractionRecord {
     /**
      *   property status: active
      *
+     *   display name: 'InteractionTimestamp'
+     */
+    readonly interactionTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'InteractionType'
      */
     readonly interactionType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OccurredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalStrength'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signalStrength: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SourceActorId'
      */
     readonly sourceActorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetActorId'
+     */
+    readonly targetActorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface InteractionRecord extends $ObjectTypeDefinition {
     strictProps: InteractionRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'InteractionRecord';
-    description: 'An observed interaction event between actors within the mesh, used to compute tie strength and reciprocity signals.';
+    description: 'A recorded interaction between actor nodes used to evaluate reciprocity and inform tie proposals.';
     displayName: 'Interaction Record';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface InteractionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       sourceActor: $ObjectMetadata.Link<ActorNode, false>;
@@ -161,21 +182,27 @@ export interface InteractionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DestinationActorId'
-       */
-      destinationActorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EngagementWeight'
+       */
+      engagementWeight: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +224,39 @@ export interface InteractionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'InteractionTimestamp'
+       */
+      interactionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'InteractionType'
        */
       interactionType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OccurredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalStrength'
+       *   display name: 'RepositoryAnchorId'
        */
-      signalStrength: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SourceActorId'
        */
       sourceActorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetActorId'
+       */
+      targetActorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

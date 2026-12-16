@@ -12,8 +12,10 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ActorNode,
+  RepositoryAnchor,
   InteractionRecord,
   MeshCell,
+  SekaiShushuDomain,
   RepositoryContract,
   SocialPost,
   TieProposal,

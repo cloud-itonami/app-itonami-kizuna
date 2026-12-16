@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TieProposal } from './TieProposal.js';
+import type { SocialPost } from './SocialPost.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,7 +17,9 @@ import type {
 
 export namespace MeshCell {
   export type PropertyKeys =
-    | 'cellName'
+    | 'canonicalTargetId'
+    | 'capacityUnits'
+    | 'cellAlias'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,22 +27,34 @@ export namespace MeshCell {
     | 'governanceStatus'
     | 'isOperational'
     | 'lastHeartbeat'
-    | 'placementTier'
-    | 'scaleFactor'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processedProposals: TieProposal.ObjectSet;
+    readonly hostedPosts: SocialPost.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityUnits'
+     */
+    readonly capacityUnits: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellAlias'
+     */
+    readonly cellAlias: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +100,15 @@ export namespace MeshCell {
     /**
      *   property status: active
      *
-     *   display name: 'PlacementTier'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly placementTier: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScaleFactor'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scaleFactor: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface MeshCell extends $ObjectTypeDefinition {
     strictProps: MeshCell.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeshCell';
-    description: 'A computational cell within the kizuna mesh responsible for processing tie-observatory workloads at a defined scale.';
+    description: 'A computational cell within the Kizuna mesh responsible for processing tie-observatory workloads on the KSE edge tier.';
     displayName: 'Mesh Cell';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface MeshCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processedProposals: $ObjectMetadata.Link<TieProposal, true>;
+      hostedPosts: $ObjectMetadata.Link<SocialPost, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,21 @@ export interface MeshCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellName'
+       *   display name: 'CanonicalTargetId'
        */
-      cellName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityUnits'
+       */
+      capacityUnits: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellAlias'
+       */
+      cellAlias: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +235,15 @@ export interface MeshCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlacementTier'
+       *   display name: 'OntologyVerificationState'
        */
-      placementTier: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScaleFactor'
+       *   display name: 'RepositoryAnchorId'
        */
-      scaleFactor: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
