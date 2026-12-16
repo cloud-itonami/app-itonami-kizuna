@@ -17,10 +17,10 @@ export namespace publishSocialPost {
       nullable: false;
       type: 'string';
     };
-    contentDigest: {
-      displayName: 'ContentDigest';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -34,6 +34,12 @@ export namespace publishSocialPost {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    engagementCount: {
+      displayName: 'EngagementCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     entityId: {
       displayName: 'EntityId';
@@ -59,14 +65,26 @@ export namespace publishSocialPost {
       nullable: true;
       type: 'boolean';
     };
-    publishedAt: {
-      displayName: 'PublishedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    postContent: {
+      displayName: 'PostContent';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    publishTimestamp: {
+      displayName: 'PublishTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    stateMachinePhase: {
-      displayName: 'StateMachinePhase';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,16 +104,18 @@ export namespace publishSocialPost {
   };
 
   /**
-   * Transitions a social post through its state machine to the published phase, making it visible within the mesh.
+   * Publishes a social post authored by an actor node within the mesh.
    */
   export interface Params {
     readonly authorActorId: ActionParam.PrimitiveType<'string'>;
 
-    readonly contentDigest: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly engagementCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -105,9 +125,13 @@ export namespace publishSocialPost {
 
     readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stateMachinePhase?: ActionParam.PrimitiveType<'string'> | null;
+    readonly postContent: ActionParam.PrimitiveType<'string'>;
+
+    readonly publishTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace publishSocialPost {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a social post through its state machine to the published phase, making it visible within the mesh.
+     * Publishes a social post authored by an actor node within the mesh.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishSocialPost.Params,
@@ -132,29 +156,32 @@ export namespace publishSocialPost {
 }
 
 /**
- * Transitions a social post through its state machine to the published phase, making it visible within the mesh.
+ * Publishes a social post authored by an actor node within the mesh.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} authorActorId
- * @param {ActionParam.PrimitiveType<"string">} contentDigest
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"integer">} [engagementCount]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
- * @param {ActionParam.PrimitiveType<"string">} [stateMachinePhase]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} postContent
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishSocialPost extends ActionDefinition<publishSocialPost.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishSocialPost';
-    description: 'Transitions a social post through its state machine to the published phase, making it visible within the mesh.';
+    description: 'Publishes a social post authored by an actor node within the mesh.';
     displayName: 'Publish Social Post';
     modifiedEntities: {
       SocialPost: {

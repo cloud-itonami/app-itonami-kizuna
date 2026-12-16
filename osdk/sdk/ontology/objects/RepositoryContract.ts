@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ActorNode } from './ActorNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,22 +17,38 @@ import type {
 
 export namespace RepositoryContract {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contractDigest'
     | 'contractVersion'
     | 'createdAt'
-    | 'domainSlug'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicRev5Code'
     | 'isValidated'
-    | 'lastValidatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'validationTimestamp';
 
-  export type Links = {};
+  export interface Links {
+    readonly governedActors: ActorNode.ObjectSet;
+  }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContractDigest'
+     */
+    readonly contractDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,12 +61,6 @@ export namespace RepositoryContract {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DomainSlug'
-     */
-    readonly domainSlug: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +88,21 @@ export namespace RepositoryContract {
     /**
      *   property status: active
      *
-     *   display name: 'IsicRev5Code'
-     */
-    readonly isicRev5Code: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsValidated'
      */
     readonly isValidated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastValidatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastValidatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,6 +115,12 @@ export namespace RepositoryContract {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationTimestamp'
+     */
+    readonly validationTimestamp: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -134,7 +151,7 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
     strictProps: RepositoryContract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RepositoryContract';
-    description: 'A versioned contract artifact governing the layout, schema, and identity of the kizuna repository within the Tamaki organism.';
+    description: 'A canonical EDN-backed contract governing repository layout, actor gates, and dependency pinning for the Kizuna observatory.';
     displayName: 'Repository Contract';
     icon: {
       type: 'blueprint';
@@ -143,16 +160,30 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      governedActors: $ObjectMetadata.Link<ActorNode, true>;
+    };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContractDigest'
+       */
+      contractDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -165,12 +196,6 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DomainSlug'
-       */
-      domainSlug: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,21 +223,21 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicRev5Code'
-       */
-      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsValidated'
        */
       isValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastValidatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastValidatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,6 +250,12 @@ export interface RepositoryContract extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationTimestamp'
+       */
+      validationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.RepositoryContract';
     status: 'ACTIVE';

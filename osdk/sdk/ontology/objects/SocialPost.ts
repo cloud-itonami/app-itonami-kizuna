@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ActorNode } from './ActorNode.js';
+import type { MeshCell } from './MeshCell.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +18,23 @@ import type {
 export namespace SocialPost {
   export type PropertyKeys =
     | 'authorActorId'
-    | 'contentDigest'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'engagementCount'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
-    | 'publishedAt'
-    | 'stateMachinePhase'
+    | 'ontologyVerificationState'
+    | 'postContent'
+    | 'publishTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorActor: $SingleLinkAccessor<ActorNode>;
+    readonly hostingCell: $SingleLinkAccessor<MeshCell>;
   }
 
   export interface Props {
@@ -44,9 +47,9 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'ContentDigest'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contentDigest: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +62,12 @@ export namespace SocialPost {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EngagementCount'
+     */
+    readonly engagementCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,27 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StateMachinePhase'
+     *   display name: 'PostContent'
      */
-    readonly stateMachinePhase: $PropType['string'] | undefined;
+    readonly postContent: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishTimestamp'
+     */
+    readonly publishTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface SocialPost extends $ObjectTypeDefinition {
     strictProps: SocialPost.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialPost';
-    description: 'A content artifact produced by an actor within the mesh, tracked through a state machine for lifecycle management.';
+    description: 'A published social post within the mesh that may trigger or inform tie proposals and interaction records.';
     displayName: 'Social Post';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorActor: $ObjectMetadata.Link<ActorNode, false>;
+      hostingCell: $ObjectMetadata.Link<MeshCell, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +188,9 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentDigest'
+       *   display name: 'CanonicalTargetId'
        */
-      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,6 +203,12 @@ export interface SocialPost extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EngagementCount'
+       */
+      engagementCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,27 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StateMachinePhase'
+       *   display name: 'PostContent'
        */
-      stateMachinePhase: $PropertyDef<'string', 'nullable', 'single'>;
+      postContent: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishTimestamp'
+       */
+      publishTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

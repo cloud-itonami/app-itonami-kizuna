@@ -3,7 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TieProposal } from './TieProposal.js';
 import type { InteractionRecord } from './InteractionRecord.js';
-import type { SocialPost } from './SocialPost.js';
+import type { RepositoryContract } from './RepositoryContract.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,38 +21,43 @@ import type {
 
 export namespace ActorNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'didIdentifier'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'meshZone'
+    | 'meshAlias'
+    | 'ontologyVerificationState'
     | 'registrationTimestamp'
+    | 'repositoryAnchorId'
+    | 'trustTier'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authoredPosts: SocialPost.ObjectSet;
-    readonly interactionRecords: InteractionRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly governingContract: $SingleLinkAccessor<RepositoryContract>;
     readonly proposedTies: TieProposal.ObjectSet;
-    readonly targetActor: $SingleLinkAccessor<TieProposal>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceInteractions: InteractionRecord.ObjectSet;
+    readonly targetedTies: TieProposal.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DidIdentifier'
+     *   display name: 'CreatedAt'
      */
-    readonly didIdentifier: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -84,15 +91,33 @@ export namespace ActorNode {
     /**
      *   property status: active
      *
-     *   display name: 'MeshZone'
+     *   display name: 'MeshAlias'
      */
-    readonly meshZone: $PropType['string'] | undefined;
+    readonly meshAlias: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegistrationTimestamp'
      */
     readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrustTier'
+     */
+    readonly trustTier: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -135,7 +160,7 @@ export interface ActorNode extends $ObjectTypeDefinition {
     strictProps: ActorNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorNode';
-    description: 'A canonical actor identity within the Etzhayyim mesh that participates in reciprocal-tie proposals. Actors are identified by DID and do not represent human persons.';
+    description: 'A registered actor within the Etzhayyim mesh capable of proposing reciprocal ties; does not represent a human person and holds no follow or server authority.';
     displayName: 'Actor Node';
     icon: {
       type: 'blueprint';
@@ -144,16 +169,18 @@ export interface ActorNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authoredPosts: $ObjectMetadata.Link<SocialPost, true>;
-      interactionRecords: $ObjectMetadata.Link<InteractionRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      governingContract: $ObjectMetadata.Link<RepositoryContract, false>;
       proposedTies: $ObjectMetadata.Link<TieProposal, true>;
-      targetActor: $ObjectMetadata.Link<TieProposal, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceInteractions: $ObjectMetadata.Link<InteractionRecord, true>;
+      targetedTies: $ObjectMetadata.Link<TieProposal, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -162,15 +189,15 @@ export interface ActorNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DidIdentifier'
+       *   display name: 'CreatedAt'
        */
-      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,15 +231,33 @@ export interface ActorNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeshZone'
+       *   display name: 'MeshAlias'
        */
-      meshZone: $PropertyDef<'string', 'nullable', 'single'>;
+      meshAlias: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegistrationTimestamp'
        */
       registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrustTier'
+       */
+      trustTier: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

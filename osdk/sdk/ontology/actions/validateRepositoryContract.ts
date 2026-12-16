@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateRepositoryContract {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contractDigest: {
+      displayName: 'ContractDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     contractVersion: {
       displayName: 'ContractVersion';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,12 +34,6 @@ export namespace validateRepositoryContract {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    domainSlug: {
-      displayName: 'DomainSlug';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,23 +59,23 @@ export namespace validateRepositoryContract {
       nullable: false;
       type: 'string';
     };
-    isicRev5Code: {
-      displayName: 'IsicRev5Code';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     isValidated: {
       displayName: 'IsValidated';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastValidatedAt: {
-      displayName: 'LastValidatedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,17 +89,25 @@ export namespace validateRepositoryContract {
       nullable: false;
       type: 'string';
     };
+    validationTimestamp: {
+      displayName: 'ValidationTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
   };
 
   /**
-   * Runs the repository contract test suite and updates the validation status and timestamp for the contract.
+   * Validates the canonical EDN repository contract against the repository layout specification.
    */
   export interface Params {
-    readonly contractVersion: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contractDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly contractVersion?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly domainSlug: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,21 +117,23 @@ export namespace validateRepositoryContract {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
+    readonly isValidated: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly isValidated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastValidatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly validationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs the repository contract test suite and updates the validation status and timestamp for the contract.
+     * Validates the canonical EDN repository contract against the repository layout specification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateRepositoryContract.Params,
@@ -132,29 +148,31 @@ export namespace validateRepositoryContract {
 }
 
 /**
- * Runs the repository contract test suite and updates the validation status and timestamp for the contract.
+ * Validates the canonical EDN repository contract against the repository layout specification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contractVersion
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contractDigest
+ * @param {ActionParam.PrimitiveType<"string">} [contractVersion]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} domainSlug
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
- * @param {ActionParam.PrimitiveType<"boolean">} [isValidated]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastValidatedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} isValidated
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} validationTimestamp
  */
 export interface validateRepositoryContract extends ActionDefinition<validateRepositoryContract.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateRepositoryContract';
-    description: 'Runs the repository contract test suite and updates the validation status and timestamp for the contract.';
+    description: 'Validates the canonical EDN repository contract against the repository layout specification.';
     displayName: 'Validate Repository Contract';
     modifiedEntities: {
       RepositoryContract: {

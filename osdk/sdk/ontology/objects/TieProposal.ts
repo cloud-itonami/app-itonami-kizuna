@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ActorNode } from './ActorNode.js';
-import type { MeshCell } from './MeshCell.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +17,34 @@ import type {
 
 export namespace TieProposal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReciprocal'
+    | 'isAccepted'
+    | 'ontologyVerificationState'
     | 'proposalTimestamp'
     | 'proposingActorId'
     | 'reciprocityScore'
+    | 'repositoryAnchorId'
     | 'targetActorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostingCell: $SingleLinkAccessor<MeshCell>;
     readonly proposingActor: $SingleLinkAccessor<ActorNode>;
-    readonly targetedTies: ActorNode.ObjectSet;
+    readonly targetActor: $SingleLinkAccessor<ActorNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,9 +78,15 @@ export namespace TieProposal {
     /**
      *   property status: active
      *
-     *   display name: 'IsReciprocal'
+     *   display name: 'IsAccepted'
      */
-    readonly isReciprocal: $PropType['boolean'] | undefined;
+    readonly isAccepted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,6 +105,12 @@ export namespace TieProposal {
      *   display name: 'ReciprocityScore'
      */
     readonly reciprocityScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -140,7 +159,7 @@ export interface TieProposal extends $ObjectTypeDefinition {
     strictProps: TieProposal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TieProposal';
-    description: 'A proposed reciprocal connection between two actor nodes. Proposals are observational records only and do not trigger automatic follows.';
+    description: 'A proposal for a reciprocal tie between two actor nodes; does not auto-actuate a follow and remains delegated to CACAO gates.';
     displayName: 'Tie Proposal';
     icon: {
       type: 'blueprint';
@@ -149,20 +168,25 @@ export interface TieProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostingCell: $ObjectMetadata.Link<MeshCell, false>;
       proposingActor: $ObjectMetadata.Link<ActorNode, false>;
-      targetedTies: $ObjectMetadata.Link<ActorNode, true>;
+      targetActor: $ObjectMetadata.Link<ActorNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +220,15 @@ export interface TieProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReciprocal'
+       *   display name: 'IsAccepted'
        */
-      isReciprocal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAccepted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +247,12 @@ export interface TieProposal extends $ObjectTypeDefinition {
        *   display name: 'ReciprocityScore'
        */
       reciprocityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
